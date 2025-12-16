@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Books - Book Management</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/static/css/style.css">
+    </head>
+
+    <body>
+        <div class="container">
+            <nav>
+                <a href="/static/index.html" class="logo">📚 BookManager</a>
+                <div class="nav-links">
+                    <a href="/static/categories.html" class="nav-link">Categories</a>
+                    <a href="/static/authors.html" class="nav-link">Authors</a>
+                    <a href="/static/books.html" class="nav-link active">Books</a>
+                </div>
+            </nav>
+
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1>Books</h1>
+                <button class="btn btn-primary" onclick="showModal()">+ Add Book</button>
+            </header>
+
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Description</th>
+                            <th style="text-align: right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="books-table">
+                        <!-- Data will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Modal for Add/Edit -->
+        <div id="modal"
+            style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); align-items: center; justify-content: center;">
+            <div class="card" style="width: 100%; max-width: 600px;">
+                <h2 id="modal-title" style="margin-bottom: 1.5rem;">Add Book</h2>
+                <form id="book-form">
+                    <input type="hidden" id="book-id">
+
+                    <div class="form-group">
+                        <label for="title">Title</label>
+                        <input type="text" id="title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="author">Author</label>
+                        <select id="author" required>
+                            <option value="">Select Author</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categories">Categories</label>
+                        <select id="categories" multiple style="height: 100px;">
+                            <!-- Categories will be loaded here -->
+                        </select>
+                        <small style="color: var(--text-muted)">Hold Ctrl/Cmd to select multiple</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="goodreads">Goodreads URL</label>
+                        <input type="url" id="goodreads">
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                        <button type="button" class="btn" style="background: var(--border)"
+                            onclick="hideModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script src="/static/js/api.js"></script>
+        <script src="/static/js/books.js"></script>
+    </body>
+
+</html>

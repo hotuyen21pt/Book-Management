@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+pydantic
+sqlalchemy
+psycopg2-binary
+alembic 
+google.generativeai
+pandas
+jupyter
+scikit-learn
+datasets
+numpy
+scikit-learn
+fsspec
+huggingface_hub

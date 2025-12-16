@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  postgres_container:
+    image: postgres:15
+    container_name: postgres_container
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 21022004a
+      POSTGRES_DB: book_management
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  alembic_migration:
+    build: .
+    command: alembic upgrade head
+    depends_on:
+      - postgres_container
+    restart: "no"
+
+  myapi:
+    build: .
+    ports:
+      - "8888:8000"
+    depends_on:
+      - postgres_container
+    environment:
+      DATABASE_URL: postgresql+psycopg2://postgres:21022004a@postgres_container:5432/book_management
+
+# Khai báo volume
+volumes:
+  pgdata:
